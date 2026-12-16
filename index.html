@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#061223">
+<meta name="description" content="23 岁生日快乐。今晚，陪你看同一片星空。">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta property="og:title" content="23 岁，与你看同一片星空">
+<meta property="og:description" content="今晚，陪你看同一片星空。">
+<meta property="og:type" content="website">
+<title>23 岁，与你看同一片星空</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e9d4ae' d='m16 1 3 12 12 3-12 3-3 12-3-12L1 16l12-3Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css?v=9"><script defer src="./content.js?v=9"></script><script defer src="./effects.js?v=9"></script><script defer src="./app.js?v=9"></script>
+</head>
+<body data-stage="intro">
+<img id="sky-photo" fetchpriority="high" alt="" aria-hidden="true"><div id="aurora" aria-hidden="true"></div><canvas id="effects" aria-hidden="true"></canvas><canvas id="sky" aria-hidden="true"></canvas><canvas id="gather" aria-hidden="true"></canvas><div class="haze" aria-hidden="true"></div>
+<main id="story" aria-label="23 岁生日星空">
+<h1 class="sr-only">23 岁，与你看同一片星空</h1>
+<button id="start" class="start" aria-label="点击漩涡中最亮的星，开始生日故事"><span class="star-shape" aria-hidden="true"></span></button>
+<div id="cake" class="cake" data-candles="2003" role="group" aria-label="由星点组成的两层生日蛋糕，顶部是数字 2003 蜡烛" hidden>
+<canvas id="cake-particles" aria-hidden="true"></canvas>
+<div class="candles"><div class="candle candle-first" data-digit="2"><button class="flame" id="flame-2" aria-label="轻触数字 2 上的火苗，吹灭生日蜡烛" disabled><i></i></button><svg viewBox="0 0 56 88" aria-hidden="true"><title>2</title><defs><linearGradient id="gold-2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7d4"/><stop offset=".5" stop-color="#f4d094"/><stop offset="1" stop-color="#cd9559"/></linearGradient></defs><path class="number-shape" d="M12 27 C12 5 48 5 48 27 C48 40 12 51 12 70 H48" fill="none" stroke="url(#gold-2)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M28 5Q27 1 28 -4" fill="none" stroke="#b68a5b" stroke-width="1.8" stroke-linecap="round"/><path d="M28 70V86" stroke="#c6a475" stroke-width="1.7"/></svg></div><div class="candle candle-zero" data-digit="0"><button class="flame" id="flame-zero-a" aria-label="轻触数字 0 上的火苗，吹灭生日蜡烛" disabled><i></i></button><svg viewBox="0 0 56 88" aria-hidden="true"><title>0</title><defs><linearGradient id="gold-zero-a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7d4"/><stop offset=".5" stop-color="#f4d094"/><stop offset="1" stop-color="#cd9559"/></linearGradient></defs><path class="number-shape" d="M30 8 C6 8 6 72 30 72 C54 72 54 8 30 8 Z" fill="none" stroke="url(#gold-zero-a)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M28 5Q27 1 28 -4" fill="none" stroke="#b68a5b" stroke-width="1.8" stroke-linecap="round"/><path d="M28 70V86" stroke="#c6a475" stroke-width="1.7"/></svg></div><div class="candle candle-zero" data-digit="0"><button class="flame" id="flame-zero-b" aria-label="轻触数字 0 上的火苗，吹灭生日蜡烛" disabled><i></i></button><svg viewBox="0 0 56 88" aria-hidden="true"><title>0</title><defs><linearGradient id="gold-zero-b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7d4"/><stop offset=".5" stop-color="#f4d094"/><stop offset="1" stop-color="#cd9559"/></linearGradient></defs><path class="number-shape" d="M30 8 C6 8 6 72 30 72 C54 72 54 8 30 8 Z" fill="none" stroke="url(#gold-zero-b)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M28 5Q27 1 28 -4" fill="none" stroke="#b68a5b" stroke-width="1.8" stroke-linecap="round"/><path d="M28 70V86" stroke="#c6a475" stroke-width="1.7"/></svg></div><div class="candle candle-last" data-digit="3"><button class="flame" id="flame-3" aria-label="轻触数字 3 上的火苗，吹灭生日蜡烛" disabled><i></i></button><svg viewBox="0 0 56 88" aria-hidden="true"><title>3</title><defs><linearGradient id="gold-3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff7d4"/><stop offset=".5" stop-color="#f4d094"/><stop offset="1" stop-color="#cd9559"/></linearGradient></defs><path class="number-shape" d="M12 15 C26 3 48 8 48 27 C48 37 37 40 26 40 C38 38 50 44 50 56 C50 75 22 80 12 67" fill="none" stroke="url(#gold-3)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="M28 5Q27 1 28 -4" fill="none" stroke="#b68a5b" stroke-width="1.8" stroke-linecap="round"/><path d="M28 70V86" stroke="#c6a475" stroke-width="1.7"/></svg></div></div>
+</div>
+<section id="wish" class="wish" aria-label="许愿" hidden><h2>许个愿吧</h2><button id="blow" class="outline">吹灭蜡烛</button></section>
+<section id="memories" class="memories" aria-label="回忆星空" hidden><h2 id="explore-hint">再随便点一颗星吧</h2><div id="memory-stars"></div><div class="explore-footer"><span id="read-count" aria-live="polite"></span><button id="reread" class="quiet">再读一遍信</button></div></section>
+</main>
+<div class="foreground" aria-hidden="true"><canvas id="hillside"></canvas><img hidden id="cats" src="./assets/cats.webp" alt=""></div>
+<dialog id="letter" aria-label="给你的生日信">
+  <div class="letter-shell">
+    <div class="mail" aria-hidden="true">
+      <div class="lining"></div>
+      <div class="pocket">
+        <svg viewBox="0 0 600 480">
+          <defs>
+            <linearGradient id="fold" x2=".3" y2="1">
+              <stop stop-color="#435f89"/><stop offset="1" stop-color="#172d51"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 480 282 228 Q300 212 318 228 L600 480" fill="url(#fold)" stroke="#14233e" stroke-width="2"/>
+          <path d="M12 453 255 237 M588 453 345 237 M13 30 V467 H587 V30" stroke="#e8cd92" stroke-opacity=".62" fill="none"/>
+        </svg>
+      </div>
+      <div class="lid">
+        <svg viewBox="0 0 600 300">
+          <defs>
+            <linearGradient id="silk" x2=".35" y2="1"><stop stop-color="#49658e"/><stop offset="1" stop-color="#253f67"/></linearGradient>
+          </defs>
+          <path d="M0 0 H600 L320 258 Q300 276 280 258 Z" fill="url(#silk)"/>
+          <path d="M0 0 280 258 Q300 276 320 258 L600 0 M30 13 H570 L300 260Z" stroke="#dfc695" stroke-width="1.4" fill="none"/>
+          <path d="M45 19 H555 L300 251Z" stroke="#dfc695" opacity=".6" stroke-width=".8" fill="none"/>
+        </svg>
+        <span class="seal"><span>23</span></span>
+      </div>
+    </div>
+    <button id="unseal" aria-label="拆开生日信"></button>
+    <div class="keepsake" inert>
+      <div class="duplex">
+        <button id="card-page" aria-label="翻到背面读信"><img id="greeting" alt=""></button>
+        <article id="letter-page" inert>
+          <div class="letter-body" id="letter-body" tabindex="0" aria-label="生日信，可上下滑动阅读"></div>
+        </article>
+      </div>
+    </div>
+  </div>
+  <nav class="page-actions" aria-label="生日贺卡">
+    <button id="next-page">轻触封蜡，拆开信</button>
+    <button id="close-letter" hidden>收起信</button>
+  </nav>
+</dialog>
+<dialog id="memory" aria-labelledby="memory-title"><article class="memory-card"><button id="close-memory" class="close" aria-label="关闭回忆">×</button><div class="memory-mark" aria-hidden="true">✦</div><h2 class="sr-only" id="memory-title"></h2><div id="memory-content"></div></article></dialog>
+<p class="sr-only" role="status" id="status"></p>
+<noscript><div class="noscript">这片星空需要开启 JavaScript 才能点亮。</div></noscript>
+<svg id="cake-paths" aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>
+<path d="M103 165 C103 130 297 130 297 165 C297 200 103 200 103 165 M103 165 L103 224 C115 257 285 257 297 224 L297 165"/>
+<path d="M103 169 Q117 211 131 178 Q145 219 159 183 Q174 225 189 186 Q204 225 219 186 Q234 222 248 181 Q265 215 280 175 Q289 198 297 169"/>
+<path d="M103 219 C40 225 38 252 53 263 C92 295 308 295 347 263 C362 252 360 225 297 219 M53 256 L53 323 C62 363 338 363 347 323 L347 256"/>
+<path d="M54 263 Q76 310 97 279 Q119 325 141 287 Q162 331 183 291 Q205 334 226 290 Q248 330 269 284 Q291 322 312 274 Q332 306 346 263"/>
+<path d="M53 323 C85 350 315 350 347 323 M39 333 C15 370 385 370 361 333 M191 308 C139 280 162 341 201 313 C244 276 256 332 201 313 L182 339 M201 313 L220 339"/>
+</defs></svg>
+</body></html>

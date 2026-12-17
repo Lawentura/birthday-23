@@ -325,16 +325,38 @@
   for(let i=entries.length-1;i>0;i--){
     const j=Math.floor(Math.random()*(i+1));[entries[i],entries[j]]=[entries[j],entries[i]];
   }
-  const slots=[[15,31],[47,27],[82,36],[31,49],[65,53],[16,69],[51,73],[83,67]];
+  // Sagittarius: the eight largest stars in the reference. Smaller junctions are dashed bends.
+  const slots=[[181,49],[197,71],[104,152],[186,136],[122,245],[245,147],[269,159],[281,107]];
+  if(entries.length===8){
+    const sky=$('memory-stars');
+    sky.style.cssText='position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);width:min(80%,52vh,560px);aspect-ratio:185/196';
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','96 49 185 196');
+    svg.setAttribute('aria-hidden','true');
+    svg.style.cssText='width:100%;height:100%;overflow:visible;pointer-events:none';
+    function line(d,dashed){
+      const path=document.createElementNS(svg.namespaceURI,'path');
+      path.setAttribute('d',d);
+      path.setAttribute('vector-effect','non-scaling-stroke');
+      path.style.cssText='fill:none;stroke:rgba(203,227,255,.62);stroke-width:1.3px;stroke-linecap:round;stroke-linejoin:round';
+      if(dashed)path.setAttribute('stroke-dasharray','4 5');
+      svg.append(path);
+    }
+    line('M181 49L197 71 M269 159L281 107',false);
+    line('M197 71L220 77L203 102Z M203 102L173 112L104 152L96 201 M173 112L186 136L118 208L122 245 M186 136L219 122L203 102 M219 122L245 147L234 179L241 204L269 159',true);
+    sky.append(svg);
+  }
   function position(i){
-    if(entries.length<=slots.length)return slots[i].map(n=>n+(Math.random()-.5)*6);
+    if(entries.length===8)return [(slots[i][0]-96)*100/185,(slots[i][1]-49)*100/196];
+    if(entries.length===1)return [50,50];
     const cols=Math.ceil(Math.sqrt(entries.length)),rows=Math.ceil(entries.length/cols);
     return [12+(i%cols)*76/(cols-1),27+Math.floor(i/cols)*45/(rows-1)];
   }
   entries.forEach((item,i)=>{
     const button=document.createElement('button'),[x,y]=position(i);
     button.className='memory-star';button.dataset.memoryId=item.id;
-    button.style.cssText='left:'+x+'%;top:'+y+'%;--delay:'+(-i*.9)+'s';
+    if(entries.length===8)button.style.width=button.style.height='clamp(30px,min(11vw,7vh),56px)';
+    button.style.cssText+=';left:'+x+'%;top:'+y+'%;--delay:'+(-i*.9)+'s';
     const label=item.title||'回忆星 '+(i+1)+(item.photo?'，图片':'，留言');
     button.setAttribute('aria-label',label);
     const shape=document.createElement('span');shape.className='star-shape';shape.setAttribute('aria-hidden','true');button.append(shape);
